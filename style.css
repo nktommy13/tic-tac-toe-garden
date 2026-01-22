@@ -1,0 +1,194 @@
+:root {
+    --bg-color: #f0f8ff;
+    --board-bg: #e0e0e0;
+    --cell-bg: #ffffff;
+    --hover-bg: #f9f9f9;
+    --text-color: #333;
+    --leaf-color: #4caf50;
+    --flower-center: #ffeb3b;
+    --flower-petal: #e91e63;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(#dcedc1 15%, transparent 16%),
+        radial-gradient(#dcedc1 15%, transparent 16%);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+}
+
+.game-container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.status {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+    background-color: var(--board-bg);
+    border: 10px solid var(--board-bg);
+    border-radius: 10px;
+    margin: 0 auto 25px;
+}
+
+.cell {
+    background-color: var(--cell-bg);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 2rem;
+    transition: background-color 0.3s ease;
+    width: 100px;
+    height: 100px;
+}
+
+.cell:hover {
+    background-color: var(--hover-bg);
+}
+
+.cell.taken {
+    cursor: default;
+}
+
+/* Leaf Design (X) */
+.leaf::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 60px;
+    background-color: var(--leaf-color);
+    border-radius: 0 70% 0 70%;
+    transform: rotate(-45deg);
+    box-shadow: inset 2px -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.leaf::after {
+    /* Stem */
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(45deg);
+}
+
+.leaf {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Flower Design (O) */
+.flower {
+    position: relative;
+    /* width and height removed to avoid resizing the cell */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flower::before {
+    /* Petals */
+    content: '';
+    display: block;
+    width: 60px;
+    height: 60px;
+    background:
+        radial-gradient(circle at 50% 10%, var(--flower-petal) 20%, transparent 21%),
+        radial-gradient(circle at 90% 50%, var(--flower-petal) 20%, transparent 21%),
+        radial-gradient(circle at 50% 90%, var(--flower-petal) 20%, transparent 21%),
+        radial-gradient(circle at 10% 50%, var(--flower-petal) 20%, transparent 21%),
+        radial-gradient(circle at 20% 20%, var(--flower-petal) 20%, transparent 21%),
+        radial-gradient(circle at 80% 20%, var(--flower-petal) 20%, transparent 21%),
+        radial-gradient(circle at 80% 80%, var(--flower-petal) 20%, transparent 21%),
+        radial-gradient(circle at 20% 80%, var(--flower-petal) 20%, transparent 21%);
+    border-radius: 50%;
+    animation: bloom 0.4s ease-out;
+}
+
+.flower::after {
+    /* Center */
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: var(--flower-center);
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Small icons for status */
+.leaf-icon {
+    width: 20px;
+    height: 20px;
+    background-color: var(--leaf-color);
+    border-radius: 0 70% 0 70%;
+    transform: rotate(-45deg);
+    display: inline-block;
+}
+
+.flower-icon {
+    width: 20px;
+    height: 20px;
+    background: var(--flower-petal);
+    border-radius: 50%;
+    display: inline-block;
+    border: 2px solid var(--flower-center);
+}
+
+
+/* Animations */
+@keyframes bloom {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
